@@ -29,3 +29,13 @@ When your new feature or bugfix is complete and it's just about time to submit i
 A Pull Request isn't just a bucket where you toss commits chum and detritus. It should be a short list of changes with comments that tell the story of why the change exists and what's happening in the PR. Before your initial upload, be sure to at least consider issuing`git rebase -i upstream/branchname`. Get those 'typo' and 'oops' comments out of there and squash them down into logical commits with (at the very least) a subject line that makes sense.
 
 Lastly, please make sure your PR is free of any merge commits, revert commits or other history changes that could be hidden or removed with a rebase. These sorts of maintenance commits have no place in a PR -- there are exceptions, but they are exceedingly rare.
+
+## Further notes on rebaseing
+
+You may have read that it's important not to re-write history; this is definitely true for any shared branch. This is the main reason feature branches created for PRs live in your personal repo and never in the main repo. If someone other than yourself checks out a PR branch and you later rebase or alter the branch, then this third party checkout will not go very well -- they'll have to reset their branch to get it to fast-forward/merge correctly.
+
+While we recommend `git rebase -i upstream/branchname`; it's worth noting that you must never squash commits by someone else and never squash commits that are already in the history of the upstream branch. If everything has been developed in a typical fashion, this will not be an issue and really shouldn't come up. If you've historically used `git merge` repeatedly and indiscriminately, your non-linear history may just present other people's commits (or commits from the upstream) in your edit history. Do not squash these, find some other way to resolve the history problem.
+
+Presuming you've been careful to keep your feature branch history linear, you should be able to semi regularly issue `git pull --rebase upstream branchname` to get your feature branch up to date. This will certainly require you to force push the feature branch `git push -f myrepo branchname` which will automagically update your PR. Remember that force pushing has a bad reputation _only for shared branches_. For single user PR branches, it is absolutely necessary to present a clean PR.
+
+When asked to update a PR to squash some commits, clean up history, or make any other changes (including bash branch changes!); do not close and resubmit your PR! This will only result in the developers having to close your new one and re-open your old one. All changes to a PR can be made without closing it.
