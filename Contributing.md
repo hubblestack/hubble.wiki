@@ -1,10 +1,18 @@
-# Merge Forward
+# Versioning
 
-Where possible, please submit new PRs against the earliest applicable version branch. That is, a bugfix for 4.0.x should be submitted as a PR against the 4.0 branch. We can then copy the fix forward to 4.1 and develop branches with a simple merge forward.
+Hubble uses semantic versioning MAJOR.MINOR.PATCH numbers. We try (although loosely) to indicate major changes with MAJOR numbers. Major changes being those that make the program different enough that it's no-longer "backwards compatible." MINOR numbers indicate relatively large changes that add new functionalities (but don't significantly change the install requirements or config languages). And PATCH number changes are used for bugfixes and other problem-based increments.
 
-Any new features should target develop as the base branch. There may be exceptions or good reasons why a new feature should target a release branch. If it seems obvious or necessary that a feature would need to be backported to a release branch, please describe the reasons in the PR description.
+## Branches
 
-PRs can be backported to older release branches if it is later discovered this is necessary; but the process often involves a time consuming cherry-pick phase that we'd rather avoid.
+The master branch represents the current version and it's PATCH number changes. The develop branch represents the next release (whether MAJOR or MINOR).
+
+## Merge Forward
+
+Where possible, please submit new PRs against the earliest applicable version branch. Pretend we're working on a 4.1.0 release in develop, the last release was 4.0.0 and we're working on a 4.0.1 release in master, and that we still support a 3.0.13 release in the 3.0 branch.
+
+A bugfix that applies to 3.0.13 should be submitted as a PR against the 3.0 branch. We can then copy the fix forward to master and then to develop. A new patch that applies to 4.0.x to 3.0.x would be submitted against master and a bugfix that somehow doesn't apply to any released version or a new feature would be submitted against the develop branch.
+
+Any new features should target develop as the base branch. There may be exceptions or good reasons why a new feature should target a release branch. If it seems obvious or necessary that a feature would need to affect a release branch, please describe the reasons in the PR description.
 
 # Linting and Testing
 
